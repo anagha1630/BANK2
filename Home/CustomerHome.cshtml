@@ -1,0 +1,253 @@
+﻿
+@{
+    ViewBag.Title = "CustomerHome";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+
+<h2>Customer Home</h2>
+<p>@ViewBag.Message</p>
+
+@if (TempData["DebugMessage"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["DebugMessage"]
+    </div>
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9f9;
+        margin: 20px;
+        padding-bottom: 80px; /* To avoid content under footer */
+    }
+
+    .about-section {
+        max-width: 800px;
+        margin: 0 auto 40px auto;
+        background: white;
+        padding: 25px 30px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+    }
+
+        .about-section h2 {
+            margin-bottom: 15px;
+            color: #004085;
+        }
+
+    .benefits-list {
+        margin-top: 10px;
+        padding-left: 20px;
+    }
+
+        .benefits-list li {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+    .boxes-container {
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        gap: 20px;
+        flex-wrap: nowrap; /* keep all in one row */
+        overflow-x: auto; /* allow horizontal scroll if needed */
+        justify-content: center;
+    }
+    .action-boxes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 50px;
+        padding: 20px;
+        justify-items: center;
+    }
+    .box {
+        background: white;
+        padding: 25px 20px;
+        width: 280px;
+        border-radius: 10px;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.12);
+        cursor: pointer;
+        transition: box-shadow 0.3s ease, background-color 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;  prevent shrinking 
+    }
+
+        .box.selected {
+            box-shadow: 0 0 12px 3px #007bff;
+            background-color: #e9f2ff;
+            border: 1.5px solid #007bff;
+        }
+
+        .box h3 {
+            margin-bottom: 12px;
+            color: #004085;
+            font-weight: 600;
+        }
+
+        .box p {
+            flex-grow: 1;
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .box button {
+            padding: 10px 0;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+            .box button:hover {
+                background-color: #0056b3;
+            }
+
+    /* Footer Contact Section */
+    .contact-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: #004085;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        box-shadow: 0 -3px 8px rgba(0,0,0,0.2);
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        user-select: none;
+    }
+
+        .contact-footer:hover {
+            background-color: #003060;
+        }
+</style>
+
+<div class="about-section">
+    <h2>About Our Bank</h2>
+    <p>Welcome to Our Bank, your trusted partner for all your financial needs. We are committed to providing excellent customer service and innovative financial products that help you achieve your goals.</p>
+
+    <h3>Benefits of Banking with Us:</h3>
+    <ul class="benefits-list">
+        <li>Competitive interest rates on savings and fixed deposits.</li>
+        <li>Flexible loan options tailored to your needs.</li>
+        <li>24/7 customer support and online banking services.</li>
+        <li>Secure and convenient banking experience.</li>
+    </ul>
+</div>
+
+
+
+<!-- New Boxes for Deposit, Withdraw, and View Account -->
+<div class="box" id="boxDeposit">
+    <h3>Deposit to Savings Account</h3>
+    <p>Make a deposit into your savings account with ease.</p>
+    <button onclick="openPage('Deposit')">Deposit</button>
+</div>
+
+<div class="box" id="boxWithdraw">
+    <h3>Withdraw from Savings Account</h3>
+    <p>Withdraw money from your savings account whenever you need it.</p>
+    <button onclick="openPage('Withdraw')">Withdraw</button>
+</div>
+
+<div class="box" id="boxViewAccount">
+    <h3>View Account Details</h3>
+    <p>View the details of your savings account, including balance and transactions.</p>
+    <button onclick="openPage('ViewAccount')">View</button>
+</div>
+<div class="box" id="boxViewTransactions">
+    <h3>View All Transactions</h3>
+    <p>See all your transactions — Savings, FD, and Loan — in one place.</p>
+    <button onclick="openPage('ViewTransactions')">View Transactions</button>
+</div>
+<div class="box" id="boxFDWithdraw">
+    <h3>Fixed Deposit Withdraw</h3>
+    <p>Withdraw FD after maturity or prematurely.</p>
+    <button onclick="openPage('FDWithdraw')">FD Withdraw</button>
+</div>
+
+<div class="box" id="boxLoanPayment">
+    <h3>Loan Payment</h3>
+    <p>Pay EMI or foreclose loan.</p>
+    <button onclick="openPage('LoanPayment')">Loan Payment</button>
+</div>
+
+</div>
+
+
+<script>
+    // Add highlight on click on box or button
+    const boxes = document.querySelectorAll('.box');
+
+    boxes.forEach(box => {
+        box.addEventListener('click', function (e) {
+            if (e.target.tagName.toLowerCase() === 'button') return;
+            clearSelection();
+            this.classList.add('selected');
+        });
+    });
+
+    function clearSelection() {
+        boxes.forEach(b => b.classList.remove('selected'));
+    }
+
+    // Open page function for buttons
+    function openPage(page) {
+        clearSelection();
+        let selectedBox = null;
+
+        switch (page) {
+
+            case 'Deposit':
+                selectedBox = document.getElementById('boxDeposit');
+                window.location.href = '@Url.Action("DepositForm", "Customer", new { customerId = Session["CustomerId"] })';
+                break;
+
+
+            case 'Withdraw':
+                selectedBox = document.getElementById('boxWithdraw');
+                window.location.href = '@Url.Action("WithdrawForm", "Customer", new { customerId = Session["CustomerId"] })';
+                break;
+
+            case 'ViewAccount':
+                selectedBox = document.getElementById('boxViewAccount');
+                window.location.href = '@Url.Action("ViewAccountDetails", "Customer")';
+                break;
+
+            case 'ViewTransactions':
+                selectedBox = document.getElementById('boxViewTransactions');
+                window.location.href = '@Url.Action("ViewTransactions", "Customer", new { customerId = Session["CustomerId"] })';
+                break;
+
+        case 'FDWithdraw':
+        selectedBox = document.getElementById('boxFDWithdraw');
+        window.location.href = '@Url.Action("FDWithdrawForm","Customer", new { customerId = Session["CustomerId"] })';
+        break;
+
+case 'LoanPayment':
+        selectedBox = document.getElementById('boxLoanPayment');
+        window.location.href = '@Url.Action("LoanPaymentForm","Customer", new { customerId = Session["CustomerId"] })';
+        break;
+    }
+
+
+        if (selectedBox) {
+            selectedBox.classList.add('selected');
+        }
+    }
+</script>

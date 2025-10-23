@@ -1,0 +1,58 @@
+﻿@model BankModel.Savings_Account
+@{
+    ViewBag.Title = "View Account Details";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Your Account Details</h2>
+
+@if (Model != null)
+{
+    <div>
+        <label><strong>Account ID:</strong> @Model.SA_ACCOUNT_ID</label>
+    </div>
+    <div>
+        <label><strong>Current Balance:</strong> ₹@Model.BALANCE</label>
+    </div>
+
+    <h3>Transaction History</h3>
+
+    if (Model.Savings_Transaction != null && Model.Savings_Transaction.Any())
+    {
+        <table border="1" cellpadding="5" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Date</th>
+                    <th>Deposit</th>
+                    <th>Withdraw</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var transaction in Model.Savings_Transaction.OrderByDescending(t => t.ST_TRANSACTION_DATE))
+                {
+                    <tr>
+                        <td>@transaction.ST_TRANSACTION_ID</td>
+                        <td>@(transaction.ST_TRANSACTION_DATE?.ToString("dd-MM-yyyy hh:mm tt"))</td>
+
+
+                        <td>@(transaction.ST_DEPOSIT ?? 0)</td>
+                        <td>@(transaction.ST_WITHDRAWL ?? 0)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No transactions found.</p>
+    }
+
+    <div style="margin-top: 20px;">
+        <a href="@Url.Action("DepositForm", "Customer", new { customerId = Model.C_ID })" class="btn btn-primary">Make a Deposit</a>
+    </div>
+}
+else
+{
+    <p class="text-danger">Account details not available.</p>
+}

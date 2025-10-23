@@ -1,0 +1,112 @@
+﻿@model BankModel.ViewModel.CustomerTransactionsViewModel
+@{
+    ViewBag.Title = "View Transactions";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>All Transactions</h2>
+
+@if (Model == null)
+{
+    <p>No transactions found.</p>
+}
+else
+{
+    <div style="margin-bottom: 20px;">
+        <h3>Savings Account Transactions</h3>
+        @if (Model.SavingsTransactions != null && Model.SavingsTransactions.Any())
+        {
+            <table border="1" cellpadding="5" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Deposit</th>
+                        <th>Withdraw</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.SavingsTransactions)
+                    {
+                        <tr>
+                            <td>@t.ST_TRANSACTION_ID</td>
+                            <td>@(t.ST_TRANSACTION_DATE?.ToString("dd-MM-yyyy hh:mm tt"))</td>
+                            <td>@(t.ST_DEPOSIT ?? 0)</td>
+                            <td>@(t.ST_WITHDRAWL ?? 0)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No savings transactions found.</p>
+        }
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <h3>Fixed Deposit Transactions</h3>
+        @if (Model.FDTransactions != null && Model.FDTransactions.Any())
+        {
+            <table border="1" cellpadding="5" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Pre-Closure Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.FDTransactions)
+                    {
+                        <tr>
+                            <td>@t.FT_TRANSACTION_ID</td>
+                            <td>@(t.FT_TRANSACTION_DATE?.ToString("dd-MM-yyyy hh:mm tt"))</td>
+                            <td>@(t.FT_AMOUNT ?? 0)</td>
+                            <td>@(t.FT_PRECLOSURE ?? 0)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No FD transactions found.</p>
+        }
+    </div>
+
+    <div>
+        <h3>Loan Transactions</h3>
+        @if (Model.LoanTransactions != null && Model.LoanTransactions.Any())
+        {
+            <table border="1" cellpadding="5" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>EMI</th>
+                        <th>Preclose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.LoanTransactions)
+                    {
+                        <tr>
+                            <td>@t.LT_TRANSACTION_ID</td>
+                            <td>@(t.LT_TRANSACTION_DATE?.ToString("dd-MM-yyyy hh:mm tt"))</td>
+                            <td>@(t.LT_AMOUNT ?? 0)</td>
+                            <td>@(t.LT_EMI ?? 0)</td>
+                            <td>@(t.LT_PRECLOSE ?? 0)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No loan transactions found.</p>
+        }
+    </div>
+}
